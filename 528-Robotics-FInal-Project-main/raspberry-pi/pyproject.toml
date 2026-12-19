@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "disaster-response-robot"
+version = "0.1.0"
+description = "High-level perception, navigation, and payload control for the ECE 528 robot"
+requires-python = ">=3.9"
+dependencies = [
+  "numpy>=1.24,<3",
+  "opencv-python-headless>=4.8,<5",
+  "PyYAML>=6,<7",
+  "pyserial>=3.5,<4",
+  "ultralytics>=8.2,<9",
+]
+
+[project.optional-dependencies]
+pi = ["picamera2>=0.3.18"]
+dronecan = ["dronecan>=1.0.26"]
+test = ["pytest>=7.4,<9"]
+
+[project.scripts]
+disaster-robot = "disaster_robot.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
