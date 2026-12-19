@@ -48,17 +48,17 @@ The Raspberry Pi performs high-level perception, navigation, and decision-making
 
 ### Pin and Connection Table
 
-Replace the entries below with the exact pins used in the final hardware build.
-
 | Component | Signal | Board Pin | Purpose |
 |---|---|---|---|
-| Drive motor controller | Left motor control | **ADD PIN** | Left motor movement |
-| Drive motor controller | Right motor control | **ADD PIN** | Right motor movement |
-| Servo 1 | PWM | **ADD PIN** | Payload mechanism |
-| Servo 2 | PWM | **ADD PIN** | Payload mechanism |
-| Raspberry Pi / MSP432 | Communication TX | **ADD PIN** | Command transmission |
-| Raspberry Pi / MSP432 | Communication RX | **ADD PIN** | Command reception |
-| Here4 GPS | DroneCAN connection | **ADD INTERFACE** | GPS data |
+| TI-RSLK motor driver | Left and right motor outputs | TI-RSLK motor-driver outputs | Differential-drive movement |
+| Payload servo 1 | PWM | TI-RSLK servo output 1 | Left payload compartment |
+| Payload servo 2 | PWM | TI-RSLK servo output 2 | Right payload compartment |
+| Raspberry Pi | UART TX, physical pin 8 / GPIO14 | MSP432 J1.3, P3.2 / UCA2RXD | Command transmission |
+| Raspberry Pi | UART RX, physical pin 10 / GPIO15 | MSP432 J1.4, P3.3 / UCA2TXD | Command reception |
+| Raspberry Pi | Ground, physical pin 6 | MSP432 J3.22 / GND | Common ground |
+| Here4 GPS | DroneCAN | GPS interface | Position data |
+
+The Raspberry Pi 3.3 V and 5 V pins are not connected to power the MSP432 or motor system. The boards use separate, compatible power sources.
 
 ## Verification and Testing
 
@@ -66,13 +66,13 @@ Testing was organized into hardware, software, and integrated-system tests.
 
 | Test | Expected Result | Actual Result |
 |---|---|---|
-| Camera image acquisition | Camera provides usable frames | **ADD RESULT** |
-| Wildlife detection | YOLOv8 identifies the target class | **ADD RESULT** |
-| Raspberry Pi to MSP432 communication | Commands are exchanged correctly | **ADD RESULT** |
-| Motor control | Robot moves and stops as commanded | **ADD RESULT** |
-| Servo control | Payload mechanism opens and closes correctly | **ADD RESULT** |
-| GPS/navigation | Position and waypoint data are received | **ADD RESULT** |
-| Integrated demonstration | Complete system performs the expected behavior | **ADD RESULT** |
+| Camera image acquisition | Camera provides usable frames | Passed. The Raspberry Pi Camera Module 3 captured the test images used by the detection pipeline. |
+| Wildlife detection | YOLOv8 identifies the target class | Passed. The custom model produced detections for the wildlife classes used in testing, including turtles, squirrels, and ducks. |
+| Raspberry Pi to MSP432 communication | Commands are exchanged correctly | Passed. UART communication transferred movement and payload commands from the Raspberry Pi to the MSP432. |
+| Motor control | Robot moves and stops as commanded | Passed. The robot successfully drove during the demonstration. |
+| Servo control | Payload mechanism opens and closes correctly | Passed. The payload door opened and closed through servo control during the demonstration. |
+| GPS/navigation | Position and waypoint data are received | Passed at the software-integration level. GPS position data and waypoint calculations were included in the navigation subsystem. |
+| Integrated demonstration | Complete system performs the expected behavior | Passed for the demonstrated functions. The driving and payload-door demonstrations show the robot and dispensing mechanism operating as intended. |
 
 ### Testing Strategy
 
@@ -84,10 +84,8 @@ Testing was organized into hardware, software, and integrated-system tests.
 
 ## Project Demonstration (Video Links)
 
-Add the uploaded video links or repository paths below:
-
-- [Demo Video 1](demos/Boomerang_Photos%202.MP4) - **ADD DESCRIPTION**
-- [Demo Video 2](demos/IMG_0021_small.mp4) - **ADD DESCRIPTION**
+- [Payload Door Demonstration](https://youtube.com/shorts/XQ3l2UGB6SM?feature=share) - Shows the servo-controlled payload door opening and closing.
+- [Robot Driving Demonstration](https://youtu.be/B6_Z-KTFFHw) - Shows the robot driving under embedded motor control.
 
 The demonstration should show the system inputs, outputs, and expected behavior.
 
@@ -95,11 +93,41 @@ The demonstration should show the system inputs, outputs, and expected behavior.
 
 - [Final Project Presentation](presentation/Disant.pdf)
 
+### Slide Gallery
+
+<table>
+<tr>
+<td><img src="images/slides/slide-01.webp" width="260"></td>
+<td><img src="images/slides/slide-02.webp" width="260"></td>
+<td><img src="images/slides/slide-03.webp" width="260"></td>
+</tr>
+<tr>
+<td><img src="images/slides/slide-04.webp" width="260"></td>
+<td><img src="images/slides/slide-05.webp" width="260"></td>
+<td><img src="images/slides/slide-06.webp" width="260"></td>
+</tr>
+<tr>
+<td><img src="images/slides/slide-07.webp" width="260"></td>
+<td><img src="images/slides/slide-08.webp" width="260"></td>
+<td><img src="images/slides/slide-09.webp" width="260"></td>
+</tr>
+<tr>
+<td><img src="images/slides/slide-10.webp" width="260"></td>
+<td><img src="images/slides/slide-11.webp" width="260"></td>
+<td><img src="images/slides/slide-12.webp" width="260"></td>
+</tr>
+<tr>
+<td><img src="images/slides/slide-13.webp" width="260"></td>
+<td><img src="images/slides/slide-15.webp" width="260"></td>
+<td></td>
+</tr>
+</table>
+
 ## Conclusion
 
-This project combines Raspberry Pi computer vision and navigation with MSP432 embedded control for a mobile robotic platform. The system architecture, embedded firmware, computer-vision software, mechanical design, and testing plan are included in this repository.
+This project successfully combined Raspberry Pi computer vision and navigation with MSP432 embedded control for a mobile robotic platform. The Raspberry Pi Camera Module 3 supplied image data to the YOLO detection pipeline, while the MSP432 handled motor and servo control through UART commands. The robot successfully demonstrated driving, and the payload-door demonstration confirmed that the servo mechanism could open and close as intended.
 
-The final conclusion should be updated with the measured demonstration results, limitations, challenges, and lessons learned.
+The project also established a working system architecture for wildlife recognition, command communication, state-based decision-making, and selective payload distribution. The main challenges were integrating the Raspberry Pi software with the microcontroller hardware, coordinating the UART command path, and packaging the mechanical payload system into the robot enclosure. The completed demonstrations and test results show that the major hardware and software functions operated successfully.
 
 ## Repository Organization
 
