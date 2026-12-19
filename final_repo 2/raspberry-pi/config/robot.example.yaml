@@ -1,0 +1,36 @@
+camera:
+  width: 1280
+  height: 720
+  fps: 15
+detector:
+  weights: models/wildlife-best.pt
+  confidence: 0.60
+  targets: [squirrel, duck, fish, turtle]
+  obstacle_labels: [person, car, truck, chair]
+  obstacle_min_area_ratio: 0.12
+gps:
+  interface: can0
+  node_id: 120
+  stale_after_s: 2.0
+controller:
+  port: /dev/serial0
+  baud: 115200
+  ack_timeout_s: 0.5
+navigation:
+  waypoints:
+    - {latitude: 34.2410, longitude: -118.5280}
+  arrival_radius_m: 2.5
+  cruise_percent: 35
+  turn_gain: 0.8
+delivery:
+  confirmation_frames: 3
+  cooldown_s: 120
+  duplicate_radius_pixels: 160
+  require_clear_obstacle: true
+  # Keep false until supervised hardware testing and site approval are complete.
+  armed: false
+runtime:
+  mock: false
+  display: true
+  log_level: INFO
+
