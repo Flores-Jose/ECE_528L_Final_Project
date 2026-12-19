@@ -133,7 +133,7 @@ The project also established a working system architecture for wildlife recognit
 ## Repository Organization
 
 ```text
-final_repo 2/
+528-Robotics-FInal-Project-main/
 ├── raspberry-pi/       # Vision, GPS, navigation, and communication software
 ├── ti-controller/      # MSP432 embedded C firmware
 ├── docs/               # Protocol, hardware, and testing documentation
